@@ -1,0 +1,24 @@
+# Staging overrides. Only values that differ from helm/app/values.yaml in infra-repo.
+app:
+  image:
+    tag: "0.1"            # CI replaces this on every push to develop
+  replicaCount: 1
+  service:
+    nodePort: 30005       # NodePorts are cluster-wide: must differ from prod
+  ingress:
+    enabled: false
+    host: staging.message-app.local
+  pdb:
+    enabled: false        # pointless with 1 replica
+  autoscaling:
+    enabled: false
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 250m
+      memory: 128Mi
+
+db:
+  storage: 1Gi

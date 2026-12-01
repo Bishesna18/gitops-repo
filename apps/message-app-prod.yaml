@@ -1,0 +1,32 @@
+# Production: deploys the chart from infra-repo with values from envs/prod (this repo).
+# CI updates envs/prod/values.yaml on every push to the "main" branch of docker-app.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: message-app-prod
+  namespace: argocd
+spec:
+  project: default
+  sources:
+    # 1) the Helm chart
+    - repoURL: https://github.com/Bishesna18/infra-repo.git
+      targetRevision: main
+      path: helm/app
+      helm:
+        valueFiles:
+          - values.yaml                          # chart defaults
+          - $values/envs/prod/values.yaml        # prod overrides (from source 2)
+    # 2) this repo, only used as the "$values" reference
+    - repoURL: https://github.com/Bishesna18/gitops-repo.git
+      targetRevision: main
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: message-app-prod
+  syncPolicy:
+    # Remove "automated" if you want prod to wait for a manual Sync click in Argo CD.
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

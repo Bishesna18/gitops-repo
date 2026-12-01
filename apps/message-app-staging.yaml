@@ -1,0 +1,31 @@
+# Staging: deploys the chart from infra-repo with values from envs/staging (this repo).
+# CI updates envs/staging/values.yaml on every push to the "develop" branch of docker-app.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: message-app-staging
+  namespace: argocd
+spec:
+  project: default
+  sources:
+    # 1) the Helm chart
+    - repoURL: https://github.com/Bishesna18/infra-repo.git
+      targetRevision: main
+      path: helm/app
+      helm:
+        valueFiles:
+          - values.yaml                          # chart defaults
+          - $values/envs/staging/values.yaml     # staging overrides (from source 2)
+    # 2) this repo, only used as the "$values" reference
+    - repoURL: https://github.com/Bishesna18/gitops-repo.git
+      targetRevision: main
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: message-app-staging
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
