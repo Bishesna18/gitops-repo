@@ -1,7 +1,7 @@
 # Production overrides. Only values that differ from helm/app/values.yaml in infra-repo.
 app:
   image:
-    tag: "85c1746" # CI replaces this on every push to main
+    tag: "de8c77e" # CI replaces this on every push to main
   replicaCount: 2
   service:
     nodePort: 30004
