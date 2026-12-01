@@ -1,7 +1,7 @@
 # Production overrides. Only values that differ from helm/app/values.yaml in infra-repo.
 app:
   image:
-    tag: "0.1"            # CI replaces this on every push to main
+    tag: "85c1746" # CI replaces this on every push to main
   replicaCount: 2
   service:
     nodePort: 30004
@@ -12,9 +12,8 @@ app:
     enabled: true
     maxUnavailable: 1
   autoscaling:
-    enabled: false        # set true once metrics-server is confirmed
+    enabled: false # set true once metrics-server is confirmed
     minReplicas: 2
     maxReplicas: 4
-
 db:
   storage: 2Gi
