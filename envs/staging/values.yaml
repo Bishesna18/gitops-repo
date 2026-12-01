@@ -1,4 +1,7 @@
 # Staging overrides. Only values that differ from helm/app/values.yaml in infra-repo.
+monitoring:
+  metrics:
+    enabled: true
 app:
   image:
     tag: "f819298" # CI replaces this on every push to develop
@@ -19,5 +22,6 @@ app:
     limits:
       cpu: 250m
       memory: 128Mi
+  
 db:
   storage: 1Gi
