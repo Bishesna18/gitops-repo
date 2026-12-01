@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: alloy
+  namespace: argocd
+spec:
+  project: default
+  sources:
+    # 1) the Helm chart
+    - repoURL: https://github.com/Bishesna18/infra-repo.git
+      targetRevision: main
+      path: helm/alloy
+      helm:
+          releaseName: alloy
+    # 2) this repo, only used as the "$values" reference
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: monitoring
+  syncPolicy:
+    # Remove "automated" if you want prod to wait for a manual Sync click in Argo CD.
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
