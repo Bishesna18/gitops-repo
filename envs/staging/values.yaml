@@ -1,7 +1,7 @@
 # Staging overrides. Only values that differ from helm/app/values.yaml in infra-repo.
 app:
   image:
-    tag: "244f8f2" # CI replaces this on every push to develop
+    tag: "f819298" # CI replaces this on every push to develop
   replicaCount: 1
   service:
     nodePort: 30005 # NodePorts are cluster-wide: must differ from prod
