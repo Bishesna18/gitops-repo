@@ -4,7 +4,7 @@ monitoring:
     enabled: true
 app:
   image:
-    tag: "f819298" # CI replaces this on every push to develop
+    tag: "909dc5a" # CI replaces this on every push to develop
   replicaCount: 1
   service:
     nodePort: 30005 # NodePorts are cluster-wide: must differ from prod
@@ -22,6 +22,5 @@ app:
     limits:
       cpu: 250m
       memory: 128Mi
-  
 db:
   storage: 1Gi
